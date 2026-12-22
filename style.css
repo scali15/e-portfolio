@@ -25,6 +25,10 @@ section {
   background-color: rgb(245, 245, 245);
 }
 
+button {
+  cursor: pointer;
+}
+
 .title {
   font-size: 120px;
   margin-bottom: 12px;
@@ -34,6 +38,15 @@ section {
 
 .orange {
   color: #f06449 !important;
+}
+
+.clickable {
+  transition: transform 300ms ease;
+  cursor: pointer;
+}
+
+.clickable:hover {
+  transform: scale(1.1) translate(-1px, -1px); 
 }
 /* GENERAL STYLES END                                           ███ */
 /* ████████████████████████████████████████████████████████████████ */
@@ -112,21 +125,61 @@ section#landing-page {
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-
-  transition: transform 300ms ease;
-}
-.social__link:hover {
-  cursor: pointer;
-  transform: scale(1.1) translate(-1px, -1px);  
 }
 
-.social link path {
-  fill:#f06449;
+.mail__btn--container {
+  position: absolute;
+  bottom: 32px;
+  right: 40px;
+}
+.mail__btn {
+  width: 70px;
+  height: 70px;
+  font-size: 32px;
+  border-radius: 50%;
+  border: none;
+  background-color: #242424;
+  color: white;
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
+.scroll {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+}
 
+.scroll__icon {
+  width: 20px;
+  height: 30px;
+  border: solid #242424 2px;
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
+.scroll__icon::after {
+  content: "";
+  width: 4px;
+  height: 6px;
+  background-color: #242424;
+  border-radius: 2px;
+  animation: scroll 1000ms infinite alternate-reverse;
+}
 
+@keyframes scroll {
+  0% {
+    transform: translateY(3px);
+  }
+  100%{
+    transform: translateY(-3px);
+  }
+}
 
 
 /* LANDING END                                                  ███ */
